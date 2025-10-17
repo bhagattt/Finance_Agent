@@ -1,0 +1,21 @@
+[project]
+name = "indian-stock-tracker"
+version = "0.1.0"
+description = "CrewAI-powered Indian Stock Market Tracker"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "crewai>=0.28.0",
+    "crewai-tools>=0.1.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+    "google-generativeai>=0.3.0",
+    "litellm>=1.0.0"
+]
+
+[tool.crewai]
+type = "crew"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

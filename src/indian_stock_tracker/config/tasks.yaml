@@ -1,0 +1,64 @@
+stock_data_task:
+  description: >
+    Fetch current stock prices and metrics for the requested companies or indices from NSE/BSE.
+    Include: current price, daily change %, 52-week high/low, trading volume, market status.
+    Use reliable financial data sources and provide data in a structured format.
+  expected_output: >
+    A structured summary of stock data including:
+    - Company/Index name and symbol
+    - Current price (₹)
+    - Daily change percentage
+    - 52-week high and low
+    - Trading volume
+    - Market status (open/closed)
+    - Last updated timestamp
+  agent: stock_data_agent
+
+market_news_task:
+  description: >
+    Search for and analyze the latest news affecting Indian stocks and market indices.
+    Focus on news from reliable sources about Nifty, Sensex, and major companies.
+    Use Perplexity Sonar API for comprehensive web search and news gathering.
+    Summarize sentiment as positive, neutral, or negative.
+    Highlight any breaking news that may impact stock prices.
+  expected_output: >
+    A news analysis report including:
+    - Key news headlines with sources
+    - Sentiment classification (positive/neutral/negative)
+    - Impact assessment on relevant stocks/indices
+    - Breaking news alerts if any
+    - Publication dates and credibility indicators
+  agent: market_news_agent
+
+analysis_task:
+  description: >
+    Analyze stock data to detect trends and unusual movements.
+    Compare individual stock performance to market indices (Nifty, Sensex).
+    Identify top 5 gainers and losers across major stocks.
+    Detect sector performance and unusual price movements.
+    Provide insights on overall market direction and volatility.
+  expected_output: >
+    A comprehensive market analysis including:
+    - Top 5 gainers and losers with key metrics
+    - Sector performance comparison
+    - Unusual price movements detected
+    - Trend analysis (bullish/bearish signals)
+    - Market direction indicators
+    - Volatility assessment
+  agent: analysis_agent
+summary_task:
+  description: >
+    Create concise summaries (3-5 sentences per stock/sector) with key stats and news highlights.
+    Organize information clearly for easy reading and include sources when possible.
+    Combine data from all agents to provide monitoring information only.
+    Generate alerts for significant price movements or news events.
+  expected_output: >
+    A final market intelligence report containing:
+    - Executive summary of market conditions
+    - Key statistics for major stocks/indices
+    - News highlights with sentiment indicators
+    - Performance alerts and notifications
+    - Clear, organized presentation with sources
+    - Next monitoring recommendations
+  agent: summary_agent
+
